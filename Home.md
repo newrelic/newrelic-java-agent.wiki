@@ -2,4 +2,4 @@ Welcome to the newrelic-java-agent wiki!
 
 Table of Contents
 
-https://github.com/newrelic/newrelic-java-agent/wiki/Transactions
+* [Transactions](https://github.com/newrelic/newrelic-java-agent/wiki/Transactions)

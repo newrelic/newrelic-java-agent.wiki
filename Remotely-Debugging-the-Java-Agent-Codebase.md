@@ -1,8 +1,8 @@
 # Debugging With the Java Agent
 
-This document details some common use cases for remotely debugging the Java agent codebase with [IntelliJ IDEA](https://www.jetbrains.com/idea/), which is the IDE of choice for developers on the Java agent team. Instructions should be somewhat similar for other IDEs but you will need to refer to their documentation.
+This document details how to remotely debug the Java agent codebase with [IntelliJ IDEA](https://www.jetbrains.com/idea/), which is the IDE of choice for developers on the Java agent team. Instructions should be somewhat similar for other IDEs but you will need to refer to their documentation.
 
-This documentation is provided as general guidance for those interested in better understanding the Java agent codebase or contributing to the project. The Java agent team cannot directly assist users following this guide but we encourage you to file an issue if any mistakes or points of clarification need to be addressed.
+This documentation is provided as general guidance for those interested in better understanding the Java agent codebase or actively contributing to the project. The Java agent team cannot directly assist users following this guide but we encourage you to file an issue if any mistakes or points of clarification need to be addressed.
 
 ## Prerequisites
 
@@ -12,7 +12,7 @@ The following requirements must be met before you can remotely debug the Java ag
 * You must [install IntelliJ IDEA](https://www.jetbrains.com/idea/) (the free Community Edition is sufficient).
 * You must be able to [build the Java agent with gradle](https://github.com/newrelic/newrelic-java-agent#building).
 * You must [setup IntelliJ IDEA for the Java agent project](https://github.com/newrelic/newrelic-java-agent#intellij-idea-setup).
-* You must have a Java agent jar, whether built yourself from source code or downloaded from the [officially published versions](https://download.newrelic.com/newrelic/java-agent/newrelic-agent/). **Note:** If you want to debug one of the officially published versions of the Java agent then you must make sure to also check out the tag for that version (e.g. `git checkout v7.10.0`) in the cloned agent repo or else you may encounter a source code mismatch between the jar and repo.
+* You must have a Java agent jar, whether built yourself from source code or downloaded from the [officially published versions](https://download.newrelic.com/newrelic/java-agent/newrelic-agent/). **Note:** If you want to debug one of the officially published versions of the Java agent then you must make sure to also check out the tag for that version (e.g. `git checkout v7.10.0`) in the cloned agent repo or else you may encounter a source code mismatch between the jar and repo while debugging.
 * You must [configure the Java agent](https://docs.newrelic.com/docs/apm/agents/java-agent/configuration/java-agent-configuration-config-file/) with a valid license key and app name. This can be done via the agent yaml file, system properties, or environment variable.
 
 ## Attach Java Agent to an Application and Remotely Debug the Agent Codebase
@@ -41,7 +41,7 @@ Choose `Modify options` in the `PetClinicApplication` run config and select `Add
 
 At this point, everything is ready to start debugging.
 
-Run the `PetClinicApplication` application using the run config created earlier. You should see logging indicating that it is listening for a remote debugger to attach as well as startup logging from the Java agent. **Note:** If you encounter an error stating `Cannot load this JVM TI agent twice` see the Caveats section below for a fix.
+Run the `PetClinicApplication` application using the run config created earlier. You should see log output indicating that it is listening for a remote debugger to attach as well as startup logging from the Java agent. **Note:** If you encounter an error stating `Cannot load this JVM TI agent twice` see the [Caveats](#caveats) section below for details on a fix.
 
 <img width="900" alt="start-pet-clinic" src="https://user-images.githubusercontent.com/3496648/196567835-93b61250-2377-4ead-be5b-3d50a409ac00.png">
 
@@ -51,7 +51,7 @@ Add debug breakpoints to any code of interest in the Java agent project. Start t
 
 ## Caveats
 
-* You cannot add debug breakpoints to weave classes in framework instrumentation but you can add them to any New Relic utility classes that may exist in the instrumentation module.
-* If you encounter the error `Cannot load this JVM TI agent twice, check your java command line for duplicate jdwp options.` when starting your application then change the IntelliJ IDEA gradle config to `Build and run using IntelliJ IDEA` (see screenshot).
+* You cannot add debug breakpoints to weaved framework/library classes in instrumentation modules, as the debugger will not stop on them, however you can add them to any New Relic utility classes that may exist in instrumentation modules.
+* If you encounter the error `Cannot load this JVM TI agent twice, check your java command line for duplicate jdwp options.` when starting your application then go to the IntelliJ IDEA `Preferences` menu and change the gradle settings to `Build and run using IntelliJ IDEA` (see screenshot).
 
 <img width="900" alt="jvm-ti-agent" src="https://user-images.githubusercontent.com/3496648/196569147-574454fc-89c6-4f45-af2f-283e299ad27e.png">

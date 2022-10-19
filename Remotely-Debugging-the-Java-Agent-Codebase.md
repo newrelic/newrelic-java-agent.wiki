@@ -19,7 +19,7 @@ The following requirements must be met before you can remotely debug the Java ag
 
 This example illustrates how to attach the Java agent to the [Spring Boot Pet Clinic](https://github.com/spring-projects/spring-petclinic) application and remotely debug into the agent code as the Pet Clinic application is exercised.
 
-### Agent
+### Agent Project in IntelliJ IDEA
 
 First, create a `Remote JVM Debug` [run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html) for the Java agent project. This will generate a command line argument that any Java application can be started with which will allow the agent project to remotely connect to it. 
 
@@ -27,7 +27,7 @@ First, create a `Remote JVM Debug` [run configuration](https://www.jetbrains.com
 
 <img width="900" alt="agent-remote-debug-run-config" src="https://user-images.githubusercontent.com/3496648/196562381-e99959c8-3f62-4d8d-b8e9-ab07f5c51201.png">
 
-### Application
+### Application Project in IntelliJ IDEA
 
 Now, create a [run configuration](https://www.jetbrains.com/help/idea/run-debug-configuration.html) for the Pet Clinic application. If you simply run the application a run config will automatically be created (see screenshot). Alternatively, a run config can be manually created.
 
@@ -37,7 +37,7 @@ Choose `Modify options` in the `PetClinicApplication` run config and select `Add
 
 <img width="900" alt="update-pet-clinic-run-config" src="https://user-images.githubusercontent.com/3496648/196566201-ea4bf564-070d-49d1-b5e5-e9f7961adceb.png">
 
-### Debugging
+### Debugging in IntelliJ IDEA
 
 At this point, everything is ready to start debugging.
 

@@ -1,5 +1,3 @@
-# Working with the Weaver 
-
 A *weave class* matches a target class from an external library and specifies how to modify its bytecode. Weave classes follow special rules that tell the weaver which bytecode needs to be changed and how. Once the weaver has finished, the weave class and the target class will have been combined into a *composite class*, which is the one that actually gets used in a customer’s application. 
 
 ## Defining a Weave Class

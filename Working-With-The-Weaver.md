@@ -50,7 +50,7 @@ public class JedisPubSubBase_Instrumentation {
 
 Inside a weave class, you can choose methods of the target class that you want to instrument. These are called *weave methods*. 
 
-A weave method must have the **exact same signature** (name, modifiers, and parameters) as the corresponding method in the target class. If the weaver is unable to find a matching method from the target, the entire class will fail to weave and a weave violation will be generated. The signature is how the weaver identifies the target method, so you don’t need to label your weave method in any special way. You can instrument as many or as few methods from the target class as you like.
+A weave method must have the **exact same signature** (name, modifiers, parameters, return type, and throws clause) as the corresponding method in the target class. If the weaver is unable to find a matching method from the target, the entire class will fail to weave and a weave violation will be generated. The signature is how the weaver identifies the target method, so you don’t need to label your weave method in any special way. You can instrument as many or as few methods from the target class as you like.
 
 Within a weave method, we represent invocation of the original target method with the API `Weaver.callOriginal()`. For example, given the target class:
 

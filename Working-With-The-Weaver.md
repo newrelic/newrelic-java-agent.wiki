@@ -148,7 +148,77 @@ class Foo_Instrumentation {
 
 ## Inheritance Rules
 
-## Skip Classes and the Verifier
+## The Verifier and Skip Classes
+
+### Verifier
+
+The verifier is a tool used to insure that a particular instrumentation module **only** applies to a particular set of version ranges of the instrumented library. The verification ranges are defined in a closure in the modules `build.gradle` file:
+
+```
+verifyInstrumentation {
+    passesOnly 'com.datastax.oss:java-driver-core:[4.0.0,)'
+    excludeRegex ".*(rc|beta|alpha).*"
+}
+```
+
+The `passesOnly` method defines the maven artifact identifier, followed by the version ranges that the instrumentation module should apply too. If the module applies to **any** version outside of this range, and verification error will be thrown when the verifier is run.
+
+#### Range Syntax
+The verifier uses the standard Maven [range syntax](https://docs.gradle.org/current/userguide/dependency_versions.html). 
+- [ and ] indicate an inclusive bound → [1.1, 2.0]
+- ( and ) indicate an exclusive bound → (1.1, 2.0)
+- a missing starting or ending version value denotes an unbounded range → (,4.0.0) or (1.0.0,)
+
+In the example above, this module must only apply to `com.datastax.oss:java-driver-core` versions 4.0.0 or greater. 
+
+#### Running the Verifier
+
+The verifier can be run from the command line for a specific instrumentation library:
+
+`./gradlew :instrumentation:<module_name>:verifyInstrumentation`
+
+For example: `./gradlew :instrumentation:mongodb-reactive-streams-4.2:verifyInstrumentation`
+
+If the verifier passes, the build will end with `BUILD SUCCESSFUL`. A failure will end with `BUILD FAILED`. Any failures will be dumped to stderr, along with the weave violation (if any) that caused the failure. To see a full list of artifact versions that passed or failed, open the module's `build/verifier` folder. There will be two files: `passes.txt` and `failures.txt` which will list the artifact versions that passed and failed.
+
+#### Other Verifier Methods
+- `excludeRegex` - A regular expression that defines a pattern of artifact names that the verifier should exclude from a verification check. This can be handy for libraries that release milestones, betas or alpha artifacts to Maven.
+- `exclude` - This is used to exclude a specific name and version of the artifact. For example: `exclude 'org.glassfish.main.web:web-core:7.0.0-M3'.
+- `passes` and `fails` - These should rarely be used, but are necessary in some scenarios where a range of versions can't be used with the `passesOnly` method. An example exists in the Glassfish-3 [module](https://github.com/newrelic/newrelic-java-agent/blob/e4e74bb487e14b83a01ebcc1fad76b063f436eda/instrumentation/glassfish-3/build.gradle).
+
+
+
+### Skip Classes
+
+Skip classes are classes added to an instrumentation module that, if present in the instrumented application, will prevent the instrumentation module from applying. These are used if multiple modules exist for a specific framework/library and it's possible that more than one module can apply (which is never something that should happen).
+
+#### Example
+
+This is a real example from the agent: Couchbase instrumentation modules version [3.0.0](https://github.com/newrelic/newrelic-java-agent/tree/main/instrumentation/couchbase-client-3.0.0) and version [3.4.3](https://github.com/newrelic/newrelic-java-agent/tree/main/instrumentation/couchbase-client-3.4.3).
+
+The way Couchbase is instrumented, the 3.0.0 version of the module would apply to versions of Couchbase 3.4.3 and greater, which is incorrect.  In order to prevent this, a class needed to be found that exists in version 3.4.3 and above, but **NOT** in version 3.0.0 through 3.4.2. For Couchbase, a new inner class was introduced in version 3.4.3: `com.couchbase.client.java.kv.SamplingScan$Built`. To force the version 3.0.0 module to **NOT** apply to Couchbase 3.4.3 and above, we create a skip class in the 3.0.0 module that references the `Built` inner class:
+
+```
+package com.nr.instrumentation.couchbase;
+
+import com.newrelic.api.agent.weaver.SkipIfPresent;
+
+@SkipIfPresent(originalName = "com.couchbase.client.java.kv.SamplingScan$Built")
+public class SamplingScan$Built_Skip {
+}
+```
+
+`@SkipIfPresent` is the annotation that defines the skip class. The `originalName` property must be assigned the fully qualified name of the class that will be used as the skip class.
+
+The convention for the name of the annotated class is `<SkipClassName>_Skip`. It can exist in any package inside the module source tree, but is usually put in a non-framework package (a package that holds utilities or helper classes).
+
+#### How do you find a proper skip class?
+By hand. There's not automated way (yet) to discover a proper skip class. Usually, it involves downloading the target artifacts of the framework/library, unzipping them and using some sort of diff tool to compare the folders. The command line utility [diff](https://ss64.com/mac/diff.html) is built in to Mac OS. A simple example of diff'ing two different folder using `diff`:
+
+`diff -rq ./342 ./343 > out.txt`
+
+This compares the `./342` and `./343` folders and dumps the results into the file `out.txt`.
+
 
 ## Weave Violations
 

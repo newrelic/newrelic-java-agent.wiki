@@ -224,7 +224,7 @@ This compares the `./342` and `./343` folders and dumps the results into the fil
 
 Weave violations are reported by the [verifier](#verifier) tool. Weave violations are issues that prevent a `@Weave` class from properly applying to the target class. A full list of violations can be found [here](https://github.com/newrelic/newrelic-java-agent/tree/main/newrelic-weaver/src/main/resources/com/newrelic/weave/violation).
 
-| Violation | Message | Description |
+| Violation | Message | Description/Possible Action |
 | :--- | :--- | :--- |
 | CLASS_WEAVE_IS_INTERFACE | @Weave classes can not be interfaces | , |
 | CLASS_ACCESS_MISMATCH | Class access levels do not match | , |
@@ -241,8 +241,8 @@ Weave violations are reported by the [verifier](#verifier) tool. Weave violation
 | FIELD_ACCESS_MISMATCH | Field access levels do not match | , |
 | FIELD_PRIVATE_BASE_CLASS_MATCH | Cannot match a private field when using base class matching | , |
 | FIELD_SERIALVERSIONUID_UNSUPPORTED | Cannot define a serialVersionUID field | , |
-| METHOD_CALL_ORIGINAL_ALLOWED_ONLY_ONCE | @Weave methods may only invoke Weaver.callOriginal |  once | , |
-| METHOD_CALL_ORIGINAL_ILLEGAL_RETURN_TYPE | Return type of Weaver.callOriginal |  does not match original return type | , |
+| METHOD_CALL_ORIGINAL_ALLOWED_ONLY_ONCE | @Weave methods may only invoke Weaver.callOriginal once | , |
+| METHOD_CALL_ORIGINAL_ILLEGAL_RETURN_TYPE | Return type of Weaver.callOriginal does not match original return type | , |
 | METHOD_EXACT_ABSTRACT_WEAVE | Exact matches cannot weave abstract methods | , |
 | METHOD_BASE_CONCRETE_WEAVE | Base matches cannot weave concrete parent methods | , |
 | METHOD_INDIRECT_INTERFACE_WEAVE | Cannot weave indirect interface methods | , |
@@ -267,12 +267,12 @@ Weave violations are reported by the [verifier](#verifier) tool. Weave violation
 | CLINIT_MATCHED_FIELD_MODIFICATION_UNSUPPORTED | Cannot modify the value of a matched static field | , |
 | CLINIT_FIELD_ACCESS_VIOLATION | Cannot access a matched private or protected static field during weave class initialization | , |
 | CLINIT_METHOD_ACCESS_VIOLATION | Cannot call a matched private or protected static method during weave class initialization | , |
-| MISSING_ORIGINAL_BYTECODE | Could not find original bytecode | , |
+| MISSING_ORIGINAL_BYTECODE | Could not find original bytecode | The target class has been moved, renamed, or deleted. |
 | BOOTSTRAP_CLASS | Cannot weave a bootstrap class without java.lang.instrument.Instrumentation | , |
 | INVALID_REFERENCE | Code in the weave packages references a class in a way that does not match the original code | , |
 | LANGUAGE_ADAPTER_VIOLATION | Non-Java violation. | , |
-| UNEXPECTED_NEW_FIELD_ANNOTATION | Field is marked with @NewField, but is matched under the current ClassLoader | , |
-| EXPECTED_NEW_FIELD_ANNOTATION | Field is not marked with @NewField, but is not matched under the current ClassLoader | , |
+| UNEXPECTED_NEW_FIELD_ANNOTATION | Field is marked with @NewField, but is matched under the current ClassLoader | You added a NewField that the target class already has. |
+| EXPECTED_NEW_FIELD_ANNOTATION | Field is not marked with @NewField, but is not matched under the current ClassLoader | You declared a field that the target class does not have. |
 | ILLEGAL_CLASS_NAME | Cannot define a new class with the same name as an original class | , |
 | INCOMPATIBLE_BYTECODE_VERSION | The major version of the weave bytecode is higher than the jvm supports. | , |
 | SKIP_IF_PRESENT | Encountered illegal original class. | , |

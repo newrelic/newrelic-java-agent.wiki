@@ -219,6 +219,10 @@ By hand. There's not automated way (yet) to discover a proper skip class. Usuall
 
 This compares the `./342` and `./343` folders and dumps the results into the file `out.txt`.
 
+### Other ways of forcing a module to skip
+
+`@SkipIfPresent` is the preferred way to control the versions that modules match. However, in some cases, you might be unable to find a suitable `@SkipIfPresent` class. In this case you'll have to get creative. Here are some other (hackier) options we have used:
+
 
 ## Weave Violations
 

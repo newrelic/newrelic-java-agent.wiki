@@ -222,6 +222,8 @@ This compares the `./342` and `./343` folders and dumps the results into the fil
 
 ## Weave Violations
 
+Weave violations are reported by the [verifier](#verifier) tool. Weave violations are issues that prevent a `@Weave` class from properly applying to the target class. A full list of violations can be found [here](https://github.com/newrelic/newrelic-java-agent/tree/main/newrelic-weaver/src/main/resources/com/newrelic/weave/violation).
+
 ## Common Patterns
 
 ## Appendix: All weaver annotations

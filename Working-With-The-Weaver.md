@@ -221,7 +221,9 @@ This compares the `./342` and `./343` folders and dumps the results into the fil
 
 `@SkipIfPresent` is the preferred way to control the versions that modules match. However, in some cases, you might be unable to find a suitable `@SkipIfPresent` class. In this case you'll have to get creative. Here are some other (hackier) options we have used:
 - Sometimes, a newer version of a module must be developed because some non-weaved class that's used internally changes, for example a method name. In this case, it might be necessary to do a simple weave of a class that only exists in the new version of the module so the earlier version doesn't get instrumented. As an example, the [lettuce 6.5](https://github.com/newrelic/newrelic-java-agent/blob/8b33ad3a8e46749ad19a56b8bce1d250eec1a7c9/instrumentation/lettuce-6.0) module had to be developed because the `name()` method on the `ProtocolKeyword` class was removed in 6.5 and replaced with `toString()`. 
-
+    - Version [6.0](https://github.com/newrelic/newrelic-java-agent/blob/c48447d9de1e570e89d998f7087c86a9e27a3458/instrumentation/lettuce-6.0/src/main/java/io/lettuce/core/AbstractRedisAsyncCommands_Instrumentation.java) of the `io.lettuce.core.AbstractRedisAsyncCommands` class
+    - Version [6.5](https://github.com/newrelic/newrelic-java-agent/blob/ebf19b1837bef5952317cf2fbe5f5cf1a0ae0169/instrumentation/lettuce-6.5/src/main/java/io/lettuce/core/AbstractRedisAsyncCommands_Instrumentation.java) `io.lettuce.core.AbstractRedisAsyncCommands` class
+    - This was solved by doing an empty weave of [io.lettuce.core.AbstractRedisAsyncCommands](https://github.com/newrelic/newrelic-java-agent/blob/ebf19b1837bef5952317cf2fbe5f5cf1a0ae0169/instrumentation/lettuce-6.5/src/main/java/io/lettuce/core/require/Require_RedisJsonCommandBuilder.java), which only exists in version 6.5. This prevents it from applying to 6.0.
 
 ## Weave Violations
 

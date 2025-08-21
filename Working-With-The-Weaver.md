@@ -247,9 +247,9 @@ Weave violations are reported by the [verifier](#verifier) tool. Weave violation
 | FIELD_SERIALVERSIONUID_UNSUPPORTED | Cannot define a serialVersionUID field | , |
 | METHOD_CALL_ORIGINAL_ALLOWED_ONLY_ONCE | @Weave methods may only invoke Weaver.callOriginal once | , |
 | METHOD_CALL_ORIGINAL_ILLEGAL_RETURN_TYPE | Return type of Weaver.callOriginal does not match original return type | , |
-| METHOD_EXACT_ABSTRACT_WEAVE | Exact matches cannot weave abstract methods | You specified `MatchType.ExactClass` in the @Weave annotation but are trying to weave an abstract method. |
-| METHOD_BASE_CONCRETE_WEAVE | Base matches cannot weave concrete parent methods | You specified `MatchType.BaseClass` in the @Weave annotation. You should only be weaving abstract methods. |
-| METHOD_INDIRECT_INTERFACE_WEAVE | Cannot weave indirect interface methods | , |
+| METHOD_EXACT_ABSTRACT_WEAVE | Exact matches cannot weave abstract methods | You specified `MatchType.ExactClass` in the @Weave annotation but are trying to weave an abstract method (implementation will be missing at runtime). |
+| METHOD_BASE_CONCRETE_WEAVE | Base matches cannot weave concrete parent methods | You specified `MatchType.BaseClass` in the @Weave annotation but are trying to weave a concrete method (implementation for subclasses may be missing at runtime) |
+| METHOD_INDIRECT_INTERFACE_WEAVE | Cannot weave indirect interface methods | You're trying to weave an interface method inherited from a parent interface.  |
 | METHOD_MISSING_REQUIRED_ANNOTATIONS | Method does not contain at least one of the required method annotations | , |
 | METHOD_NEW_CALL_ORIGINAL_UNSUPPORTED | New @Weave methods may not invoke Weaver.callOriginal | , |
 | METHOD_NEW_INVOKE_UNSUPPORTED | Cannot invoke a new method from another new method | , |

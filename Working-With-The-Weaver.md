@@ -220,6 +220,7 @@ This compares the `./342` and `./343` folders and dumps the results into the fil
 ### Other ways of forcing a module to skip
 
 `@SkipIfPresent` is the preferred way to control the versions that modules match. However, in some cases, you might be unable to find a suitable `@SkipIfPresent` class. In this case you'll have to get creative. Here are some other (hackier) options we have used:
+- Sometimes, a newer version of a module must be developed because some non-weaved class that's used internally changes, for example a method name. In this case, it might be necessary to do a simple weave of a class that only exists in the new version of the module so the earlier version doesn't get instrumented. As an example, the [lettuce 6.5](https://github.com/newrelic/newrelic-java-agent/blob/8b33ad3a8e46749ad19a56b8bce1d250eec1a7c9/instrumentation/lettuce-6.0) module had to be developed because the `name()` method on the `ProtocolKeyword` class was removed in 6.5 and replaced with `toString()`. 
 
 
 ## Weave Violations

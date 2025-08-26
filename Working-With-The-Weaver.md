@@ -14,7 +14,7 @@ The `originalName` parameter is the fully qualified name of whatever we’re try
 
 The `type` parameter is an enum with the possible values: `ExactClass, BaseClass, Interface`. 
   - `ExactClass` : match only classes with the name originalName
-  - `BaseClass` : match any class that extends a class with the name originalName
+  - `BaseClass` : match any class that has a superclass with the name originalName
   - `Interface` : match any class that implements an interface with name originalName
 
 For more on match types and the rules they impose, see Inheritance Rules. 

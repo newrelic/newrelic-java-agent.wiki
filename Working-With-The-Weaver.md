@@ -155,7 +155,7 @@ The weaver prohibits weaving unimplemented methods in ExactClass matches altoget
 | MatchType | Can weave | Can't Weave |
 | :------ | :------ | :------ |
 | ExactClass | Declared, concrete methods | Inherited methods* <br/> Abstract methods |
-| BaseClass | Declared, concrete methods <br/> Abstract methods of the target class (whether declared or inherited)| Inherited methods*|
+| BaseClass | Declared, concrete methods <br/> Abstract methods (whether declared or inherited)| Inherited methods*|
 | Interface | Declared, interface methods | Inherited interface methods from a superinterface | 
 
 

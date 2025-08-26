@@ -168,12 +168,12 @@ These rules increase the chances (or, in the case of ExactClass matches, *guaran
 
 This section is here to help explain how the weaver goes about pulling together instrumentation across the different MatchTypes. It isn't required reading for writing instrumentation, but is here as a reference. 
 
-Here is how the weaver finds what it needs to weave inside a target class:
+Here is how the weaver finds what it needs to weave inside a target class. The code that does this is in [PackageValidationResult](https://github.com/newrelic/newrelic-java-agent/blob/e6cdd8a94f572ae75e64f09afe61e191c06c3689/newrelic-weaver/src/main/java/com/newrelic/weave/weavepackage/PackageValidationResult.java#L333):
 
-- First, the weaver checks if this class is an exact match for a weave class of type ExactClass. If so, all weave methods will be instrumented.
-- Then, the weaver checks is this class is an exact match for a weave class of type BaseClass. If so, any weave methods that are implemented will be weaved. 
-- Next, the weaver checks if this class has a superclass that matches a weave class of type BaseClass. If so, any weave methods that are implemented will be weaved.
-- Finally, the weaver checks if this class implements an interface that matches a weave class of type Interface. If so, any weave methods that are implemented will be weaved. 
+1. The weaver checks if this class is an exact match for a weave class of type ExactClass. If so, all weave methods will be instrumented.
+2. The weaver checks is this class is an exact match for a weave class of type BaseClass. If so, any weave methods that are implemented will be weaved. 
+3. The weaver checks if this class has a superclass that matches a weave class of type BaseClass. If so, any weave methods that are implemented will be weaved.
+4. The weaver checks if this class implements an interface that matches a weave class of type Interface. If so, any weave methods that are implemented will be weaved. 
 
 Note the *"that are implemented"* qualifier: only methods implemented by the target class are eligible for weaving. 
 

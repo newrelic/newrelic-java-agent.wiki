@@ -144,7 +144,79 @@ class Foo_Instrumentation {
 }
 ```
 
-## Inheritance Rules
+## Inheritance
+
+### Inheritance Rules
+
+The weaver’s rules around inheritance are generally based on the same principle: the weaver can only weave bytecode that is actually present in a given classfile. It cannot weave methods that are implemented in and inherited from a parent class (because these methods will never be present in the child class’ bytecode). 
+
+The weaver prohibits weaving unimplemented methods in ExactClass matches altogether, and enforces somewhat looser rules for BaseClass and Interface matches:
+
+| MatchType | Can weave | Can't Weave |
+| :------ | :------ | :------ |
+| ExactClass | Declared, concrete methods | Inherited methods* <br/> Abstract methods |
+| BaseClass | Declared, concrete methods <br/> Abstract methods of the target class (whether declared or inherited)| Inherited methods*|
+| Interface | Declared, interface methods | Inherited interface methods from a superinterface | 
+
+
+*The restriction on inherited methods does not apply to overridden methods. Overridden methods do have a concrete implementation in the classfile, so they are okay to instrument. 
+
+These rules increase the chances (or, in the case of ExactClass matches, *guarantee*) that our weave methods actually match against a target class’ bytecode. Failing to comply with these rules will generate a Weave Violation. 
+
+
+### Inheritance Outcomes
+
+This section is here to help explain how the weaver goes about pulling together instrumentation across the different MatchTypes. It isn't required reading for writing instrumentation, but is here as a reference. 
+
+Here is how the weaver finds what it needs to weave inside a target class:
+
+- First, the weaver checks if this class is an exact match for a weave class of type ExactClass. If so, all weave methods will be instrumented.
+- Then, the weaver checks is this class is an exact match for a weave class of type BaseClass. If so, any weave methods that are implemented will be weaved. 
+- Next, the weaver checks if this class has a superclass that matches a weave class of type BaseClass. If so, any weave methods that are implemented will be weaved.
+- Finally, the weaver checks if this class implements an interface that matches a weave class of type Interface. If so, any weave methods that are implemented will be weaved. 
+
+Note the *"that are implemented"* qualifier: only methods implemented by the target class are eligible for weaving. 
+
+#### Example: Inherited methods might not be instrumented
+
+The weaver’s rules maximize our chances of weaving everything we intend to. However, the subtleties of Java inheritance still make it possible for classes to dodge instrumentation from time to time. Here is a strange example, showing how a class implementing an interface might not pick up all the instrumentation on the interface:
+
+```
+public interface InterfaceA {
+  public void method1();
+  public void method2();
+}
+
+public class Parent {
+  public void method2(){
+    System.out.println(“I got this from Parent”); 
+  }
+}
+
+public class Child extends Parent implements InterfaceA {
+  public void method1(){
+    System.out.println(“I got this from Child”); 
+  }
+}
+```
+
+`Child` implements `InterfaceA`, but only implements method1 itself, having inherited method2 from `Parent`. Now suppose we want to instrument `InterfaceA` as follows:
+
+```
+@Weave(type=MatchType.Interface, originalName="com.example.InterfaceA”)
+public class InterfaceA_Instrumentation {
+  public void method1(){
+    System.out.println(“I’ve instrumented method1”);     
+    Weaver.callOriginal();
+  }
+  public void method2(){
+    System.out.println(“I’ve instrumented method2”);
+    Weaver.callOriginal();
+  }
+}
+```
+
+This is perfectly legitimate instrumentation. The weaver will recognize that `Child` implements `InterfaceA`, and try to apply the relevant instrumentation. However, only the instrumentation on method1 will apply. This is because method2 is not present in `Child`’s bytecode. 
 
 ## The Verifier and Skip Classes
 

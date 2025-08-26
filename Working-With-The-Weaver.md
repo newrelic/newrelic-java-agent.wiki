@@ -163,6 +163,8 @@ The weaver prohibits weaving unimplemented methods in ExactClass matches altoget
 
 These rules increase the chances (or, in the case of ExactClass matches, *guarantee*) that our weave methods actually match against a target class’ bytecode. Failing to comply with these rules will generate a Weave Violation. 
 
+#### Examples
+
 
 ### Inheritance Outcomes
 

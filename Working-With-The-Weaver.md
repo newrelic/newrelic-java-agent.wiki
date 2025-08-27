@@ -185,8 +185,8 @@ The weaver’s rules maximize our chances of weaving everything we intend to. Ho
 
 ```
 public interface InterfaceA {
-  public void method1();
-  public void method2();
+  void method1();
+  void method2();
 }
 
 public class Parent {

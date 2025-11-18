@@ -1,6 +1,6 @@
 # Ingest Metrics Summary - Post-8.25-Release
 
-## **Total Bytes Sent:** 56961201
+## **Total Bytes Sent:** 65511952
 
 ---
 
@@ -27,6 +27,35 @@ basic_features-classloading-9.4/test_zulu/Java11/BytesSent/10644
 basic_features-classloading-9.4/test_zulu/Java17/BytesSent/10644
 basic_features-classloading-9.4/test_zulu/Java21/BytesSent/10640
 basic_features-classloading-9.4/test_zulu/Java25/BytesSent/10637
+basic_features-commands-9.4/test_profile_command/Java8/BytesSent/10606
+basic_features-commands-9.4/test_profile_command/Java11/BytesSent/10617
+basic_features-commands-9.4/test_profile_command/Java17/BytesSent/10620
+basic_features-commands-9.4/test_profile_command/Java21/BytesSent/10628
+basic_features-commands-9.4/test_profile_command/Java25/BytesSent/10623
+basic_features-commands-9.4/test_profile_v2_command/Java8/BytesSent/10610
+basic_features-commands-9.4/test_profile_v2_command/Java11/BytesSent/10618
+basic_features-commands-9.4/test_profile_v2_command/Java17/BytesSent/10621
+basic_features-commands-9.4/test_profile_v2_command/Java21/BytesSent/10625
+basic_features-commands-9.4/test_profile_v2_command/Java25/BytesSent/10625
+basic_features-commands-9.4/test_profile_v2_command_v1/Java8/BytesSent/10607
+basic_features-commands-9.4/test_profile_v2_command_v1/Java11/BytesSent/10618
+basic_features-commands-9.4/test_profile_v2_command_v1/Java17/BytesSent/10623
+basic_features-commands-9.4/test_profile_v2_command_v1/Java21/BytesSent/10622
+basic_features-commands-9.4/test_profile_v2_command_v1/Java25/BytesSent/10622
+basic_features-commands-9.4/test_restart_command/Java8/BytesSent/10609
+basic_features-commands-9.4/test_restart_command/Java11/BytesSent/10614
+basic_features-commands-9.4/test_restart_command/Java17/BytesSent/10623
+basic_features-commands-9.4/test_restart_command/Java21/BytesSent/10626
+basic_features-commands-9.4/test_restart_command/Java25/BytesSent/10625
+basic_features-commands-9.4/test_shutdown_command/Java8/BytesSent/10605
+basic_features-commands-9.4/test_shutdown_command/Java11/BytesSent/10616
+basic_features-commands-9.4/test_shutdown_command/Java17/BytesSent/10620
+basic_features-commands-9.4/test_shutdown_command/Java21/BytesSent/10626
+basic_features-commands-9.4/test_shutdown_command/Java25/BytesSent/10624
+basic_features-completable_future-9.4/test_completable_futures/Java11/BytesSent/287055
+basic_features-completable_future-9.4/test_completable_futures/Java17/BytesSent/286728
+basic_features-completable_future-9.4/test_completable_futures/Java21/BytesSent/287094
+basic_features-completable_future-9.4/test_completable_futures/Java25/BytesSent/287000
 basic_features-connect_opt-9.4/test_deobscure/Java8/BytesSent/10637
 basic_features-connect_opt-9.4/test_deobscure/Java11/BytesSent/10643
 basic_features-connect_opt-9.4/test_deobscure/Java17/BytesSent/10648
@@ -276,6 +305,8 @@ basic_features-uri_names-9.4/test_uri_based_names/Java11/BytesSent/80818
 basic_features-uri_names-9.4/test_uri_based_names/Java17/BytesSent/80753
 basic_features-uri_names-9.4/test_uri_based_names/Java21/BytesSent/81092
 basic_features-uri_names-9.4/test_uri_based_names/Java25/BytesSent/81103
+client-grpc_client/test_grpc_server_stream/Java8/BytesSent/59395
+client-grpc_client/test_grpc_unary/Java8/BytesSent/59371
 client-http4s/test_http4s_blaze_client/Java8/BytesSent/101079
 client-http4s/test_http4s_blaze_client/Java8/BytesSent/99112
 client-http4s/test_http4s_blaze_client/Java8/BytesSent/100115
@@ -365,6 +396,14 @@ framework-netty-netty/test_netty_4_1_http2/Java8/BytesSent/33042
 framework-netty-netty/test_netty_4_1_http2/Java11/BytesSent/32068
 framework-netty-netty/test_netty_4_1_http2/Java17/BytesSent/31385
 framework-netty-netty/test_netty_4_1_http2/Java21/BytesSent/32208
+framework-play-play2/test_play_27/Java8/BytesSent/251153
+framework-play-play2/test_play_27/Java8/BytesSent/265038
+framework-play-play2/test_play_27/Java8/BytesSent/320889
+framework-play-play2/test_play_27/Java8/BytesSent/264714
+framework-play-play2/test_play_2816/Java8/BytesSent/344243
+framework-play-play2/test_play_2816/Java8/BytesSent/256668
+framework-play-play2/test_play_2816/Java11/BytesSent/349892
+framework-play-play2/test_play_2816/Java11/BytesSent/258774
 framework-quartz-quartz-9.4/test_quartz_2_1_6/Java8/BytesSent/11876
 framework-quartz-quartz-9.4/test_quartz_2_1_6/Java11/BytesSent/11895
 framework-quartz-quartz-9.4/test_quartz_2_1_6/Java17/BytesSent/11891
@@ -401,6 +440,15 @@ framework-spring-spring_batch_5/test_spring_batch_5_tomcat/Java25/BytesSent/2242
 framework-spring-spring_cache/test_spring_batch_5_tomcat/Java17/BytesSent/219540
 framework-spring-spring_cache/test_spring_batch_5_tomcat/Java21/BytesSent/219419
 framework-spring-spring_cache/test_spring_batch_5_tomcat/Java25/BytesSent/219414
+framework-spring-spring_webflux/test_spring_webflux_netty_flatmap/Java8/BytesSent/53978
+framework-spring-spring_webflux/test_spring_webflux_netty_flatmap/Java11/BytesSent/53136
+framework-spring-spring_webflux/test_spring_webflux_netty_mono_just/Java8/BytesSent/55190
+framework-spring-spring_webflux/test_spring_webflux_netty_webclient_timeout/Java8/BytesSent/55491
+framework-spring-spring_webflux/test_spring_webflux_netty_webclient_timeout/Java11/BytesSent/54662
+framework-spring-spring_webflux/test_spring_webflux_tomcat_flatmap/Java8/BytesSent/73442
+framework-spring-spring_webflux/test_spring_webflux_tomcat_mono_just/Java8/BytesSent/71887
+framework-spring-spring_webflux/test_spring_webflux_tomcat_webclient_timeout/Java8/BytesSent/74774
+framework-spring-spring_webflux/test_spring_webflux_tomcat_webclient_timeout/Java11/BytesSent/74588
 framework-thrift-thrift-9.4/test_client_server_thrift/Java8/BytesSent/15135
 framework-thrift-thrift-9.4/test_client_server_thrift/Java11/BytesSent/15153
 framework-thrift-thrift-9.4/test_client_server_thrift/Java17/BytesSent/15151
@@ -457,6 +505,11 @@ security-hsm_msg_params-9.4/test_secure/Java11/BytesSent/12172
 security-hsm_msg_params-9.4/test_secure/Java17/BytesSent/12175
 security-hsm_msg_params-9.4/test_secure/Java21/BytesSent/12176
 security-hsm_msg_params-9.4/test_secure/Java25/BytesSent/12181
+security-hsm_record_sql-9.4/test_record_sql_hsm/Java8/BytesSent/75953
+security-hsm_record_sql-9.4/test_record_sql_hsm/Java11/BytesSent/10843
+security-hsm_record_sql-9.4/test_record_sql_hsm/Java17/BytesSent/10844
+security-hsm_record_sql-9.4/test_record_sql_hsm/Java21/BytesSent/10845
+security-hsm_record_sql-9.4/test_record_sql_hsm/Java25/BytesSent/10849
 security-hsm_strip_exceptions-9.4/test_strip_ex/Java8/BytesSent/11274
 security-hsm_strip_exceptions-9.4/test_strip_ex/Java11/BytesSent/11287
 security-hsm_strip_exceptions-9.4/test_strip_ex/Java17/BytesSent/11289
@@ -625,4 +678,14 @@ server-wildfly-23.0.1.Final/test_wildfly/Java8/BytesSent/524900
 server-wildfly-21.0.2.Final/test_wildfly/Java11/BytesSent/586431
 server-wildfly-23.0.1.Final/test_wildfly/Java11/BytesSent/574790
 server-wildfly-29.0.0.Final/test_wildfly_jakarta/Java11/BytesSent/618826
+trace-test-9.3/test_advanced_trace_context/Java8/BytesSent/56846
+trace-test-9.4/test_priority_missing_headers/Java21/BytesSent/8200
+trace-test-9.4/test_priority_traceparent_always_off/Java21/BytesSent/19223
+trace-test-9.4/test_priority_traceparent_always_on/Java21/BytesSent/108140
+trace-test-9.4/test_priority_traceparent_default/Java21/BytesSent/108067
+trace-test-9.4/test_trace_context/Java8/BytesSent/742701
+trace-test-9.4/test_trace_context/Java11/BytesSent/744321
+trace-test-9.4/test_trace_context/Java17/BytesSent/744127
+trace-test-9.4/test_trace_context/Java21/BytesSent/744996
+trace-test-9.4/test_trace_context/Java25/BytesSent/744161
 ```

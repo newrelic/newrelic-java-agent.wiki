@@ -1,6 +1,6 @@
 # Instrumentation
 
-This document details how to troubleshoot and configure the instrumentation being loaded for any application being monitored by the New Relic Java agent.
+This document details how to troubleshoot and configure the instrumentation being loaded for an application monitored by the New Relic Java agent.
 
 At a very high level, the Java agent defines classes to be transformed, intercepts those classes as they are being loaded, transforms the classes by modifying the bytecode to inject agent hooks into them, and then passes the transformed classes to the classloader to be utilized within the JVM.
 

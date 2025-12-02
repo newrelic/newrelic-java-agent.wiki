@@ -3,6 +3,7 @@ Welcome to the newrelic-java-agent wiki!
 Table of Contents
 
 * Java Agent Fundamentals
+  * [Java Agent Architecture](https://github.com/newrelic/newrelic-java-agent/wiki/Java-Agent-Architecture)
   * [Transactions](https://github.com/newrelic/newrelic-java-agent/wiki/Transactions)
 * How To Guides
   * [Remotely Debugging the Java Agent Codebase](https://github.com/newrelic/newrelic-java-agent/wiki/Remotely-Debugging-the-Java-Agent-Codebase)

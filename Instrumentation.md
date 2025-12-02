@@ -50,7 +50,7 @@ One of the first steps in troubleshooting Java agent issues should be assessing 
 SELECT uniques(metricTimesliceName) FROM Metric WHERE metricTimesliceName LIKE 'Supportability/%/Loaded/%' AND `entity.guid` = 'XYZ' SINCE 2 week ago LIMIT MAX
 ```
 
-Note that you must set an `entity.guid` for the entity that you are troubleshooting. Also the time period will affect which metrics show up in the query, typically the instrumentation "Loaded" Supportability metrics are generated close to when the agent/JVM was started up, as that is when most classloading occurs.
+Note that you must set an `entity.guid` for the entity that you are troubleshooting. Also, the time period will affect which metrics show up in the query, typically the instrumentation "Loaded" Supportability metrics are generated shortly after the agent/JVM starts up, as that is when most classloading occurs.
 
 <img width="910" height="764" alt="loaded-inst" src="https://github.com/user-attachments/assets/20371444-656d-4dd1-9f28-1ec5419b5c20" />
 

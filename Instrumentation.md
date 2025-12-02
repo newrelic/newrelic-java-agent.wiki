@@ -20,7 +20,7 @@ The New Relic [weaver](https://github.com/newrelic/newrelic-java-agent/tree/main
 
 The vast majority of the Java agent's out of the box instrumentation is defined as [weaver instrumentation modules](https://github.com/newrelic/newrelic-java-agent/tree/main/instrumentation).
 
-Custom weaver instrumentation modules can also be loaded from the agent's extensions directory, however writing such instrumentation is highly complex and requires an in-depth understanding of the weaver.
+Custom weaver instrumentation modules can also be loaded from the agent's extensions directory, however writing such instrumentation is highly complex and requires an in-depth understanding of the weaver (see [Working With The Weaver](https://github.com/newrelic/newrelic-java-agent/wiki/Working-With-The-Weaver)).
 
 ## How To Find Instrumentation Supported Range
 

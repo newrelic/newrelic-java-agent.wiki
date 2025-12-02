@@ -1,4 +1,4 @@
-# Instrumentation
+# About
 
 This document details how to troubleshoot and configure the instrumentation being loaded for an application monitored by the New Relic Java agent.
 

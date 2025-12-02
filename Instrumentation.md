@@ -8,7 +8,7 @@ At a very high level, the Java agent defines classes to be transformed, intercep
 
 ### Pointcut Instrumentation
 
-Pointcuts are a legacy form of instrumentation where a class to be transformed was defined using the [@PointCut](https://github.com/newrelic/newrelic-java-agent/blob/main/newrelic-agent/src/main/java/com/newrelic/agent/instrumentation/pointcuts/PointCut.java) annotation. When it comes to the Java agent's out of the box instrumentation, pointcuts have largely been phased out in favor of weave instrumentation modules, however a few legacy [pointcuts](https://github.com/newrelic/newrelic-java-agent/tree/main/newrelic-agent/src/main/java/com/newrelic/agent/instrumentation/pointcuts) remain and may be loaded for an application.
+Pointcuts are a legacy form of instrumentation where a class to be transformed was defined using the [@PointCut](https://github.com/newrelic/newrelic-java-agent/blob/main/newrelic-agent/src/main/java/com/newrelic/agent/instrumentation/pointcuts/PointCut.java) annotation. When it comes to the Java agent's out of the box instrumentation, pointcuts have largely been phased out in favor of weaver instrumentation modules, however a few legacy [pointcuts](https://github.com/newrelic/newrelic-java-agent/tree/main/newrelic-agent/src/main/java/com/newrelic/agent/instrumentation/pointcuts) remain and may be loaded for an application.
 
 Pointcuts can also be defined via [custom XML instrumentation](https://docs.newrelic.com/docs/apm/agents/java-agent/custom-instrumentation/java-instrumentation-xml/) (e.g. [XML examples](https://docs.newrelic.com/docs/apm/agents/java-agent/custom-instrumentation/java-xml-instrumentation-examples/)) that is loaded from the agent's extensions directory.
 
@@ -22,9 +22,35 @@ The vast majority of the Java agent's out of the box instrumentation is defined 
 
 Custom weaver instrumentation modules can also be loaded from the agent's extensions directory, however writing such instrumentation is highly complex and requires an in-depth understanding of the weaver (see [Working With The Weaver](https://github.com/newrelic/newrelic-java-agent/wiki/Working-With-The-Weaver)).
 
-## How To Find Instrumentation Supported Range
+## How To Find The Supported Range Of A Weaver Instrumentation Module
+
+Each weaver instrumentation module has a `verifyInstrumentation` block defined in its `build.gradle` file that specifies the range of artifacts that the instrumentation module will apply to.
+
+The following example indicates that the module would apply to `org.apache.solr:solr-core` versions `6.4.0` up to, but not including `7.0.0`.
+
+```groovy
+verifyInstrumentation {
+    passesOnly 'org.apache.solr:solr-core:[6.4.0,7.0.0)'
+}
+```
+
+If it were instead defined as below it would apply to `org.apache.solr:solr-core` versions `6.4.0` up to the latest version published to Maven Central.
+
+```groovy
+verifyInstrumentation {
+    passesOnly 'org.apache.solr:solr-core:[6.4.0,)'
+}
+```
 
 ## Loaded Instrumentation
+
+One of the first steps in troubleshooting Java agent issues should be assessing which instrumentation is actually being loaded for a given application. Running the following NRQL query will return a list of Supportability metrics showing all `WeaveInstrumentation` and `PointCutInstrumentation` that was loaded (see screenshot below). Note that you must set a value for the `entity.guid` for the entity that you are troubleshooting. Also the time period will affect which metrics show up in the query, typically the instrumentation "Loaded" Supportability metrics are generated close to when the agent/JVM was started up, as that is when most classloading occurs.
+
+```sql
+SELECT uniques(metricTimesliceName) FROM Metric WHERE metricTimesliceName LIKE 'Supportability/%/Loaded/%' AND `entity.guid` = 'XYZ' SINCE 2 week ago LIMIT MAX
+```
+
+<img width="910" height="764" alt="loaded-inst" src="https://github.com/user-attachments/assets/20371444-656d-4dd1-9f28-1ec5419b5c20" />
 
 ## Disabling Instrumentation
 

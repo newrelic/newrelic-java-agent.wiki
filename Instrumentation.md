@@ -105,16 +105,39 @@ NEW_RELIC_LITE_MODE : true
 
 ### Specific Instrumentation
 
-In many cases, we may have a hunch as to what instrumentation is contributing to issues and it would likely be beneficial to take a more targeted approach when disabling instrumentation. 
-Now that we know which instrumentation is being loaded
+In many cases, we may have a hunch as to what instrumentation is contributing to issues and it would likely be beneficial to take a more targeted troubleshooting approach when disabling instrumentation. 
 
-Supportability/WeaveInstrumentation/Loaded/com.newrelic.instrumentation.java.process/1
+If we refer back to the NRQL query that shows us all [loaded instrumentation](https://github.com/newrelic/newrelic-java-agent/wiki/Instrumentation#loaded-instrumentation) and the screenshot with some example query results, we can see that the following two metrics related to Tomcat server instrumentation are present:
 
-
+```
+Supportability/WeaveInstrumentation/Loaded/com.newrelic.instrumentation.tomcat-8.5.2/1
 Supportability/WeaveInstrumentation/Loaded/com.newrelic.agent.instrumentation.pointcuts.container.tomcat.PrepareResponsePointCut
+```
 
+Now, let's imagine that we're troubleshooting an issue related to the Tomcat server. A logical place to start it to disable any agent instrumentation that is related to Tomcat, in this case that would be the `com.newrelic.instrumentation.tomcat-8.5.2` weaver module and the `com.newrelic.agent.instrumentation.pointcuts.container.tomcat.PrepareResponsePointCut` pointcut.
 
+You can disable specific instrumentation in the following ways:
+
+Yaml
+```yaml
+common: &default_settings
+  class_transformer:
     com.newrelic.instrumentation.tomcat-8.5.2:
       enabled: false
+    com.newrelic.agent.instrumentation.pointcuts.container.tomcat.PrepareResponsePointCut:
+      enabled: false
+```
+
+System Property
+```console
+-Dnewrelic.config.class_transformer.com.newrelic.instrumentation.tomcat-8.5.2.enabled=false
+-Dnewrelic.config.class_transformer.com.newrelic.agent.instrumentation.pointcuts.container.tomcat.PrepareResponsePointCut.enabled=false
+```
+
+Environment Variable
+```console
+NEW_RELIC_CLASS_TRANSFORMER_COM_NEWRELIC_INSTRUMENTATION_TOMCAT_8_5_2_ENABLED : false
+NEW_RELIC_CLASS_TRANSFORMER_COM_NEWRELIC_AGENT_INSTRUMENTATION_POINTCUTS_CONTAINER_TOMCAT_PREPARERESPONSEPOINTCUT_ENABLED : false
+```
 
 

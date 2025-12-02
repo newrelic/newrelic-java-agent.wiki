@@ -54,7 +54,30 @@ SELECT uniques(metricTimesliceName) FROM Metric WHERE metricTimesliceName LIKE '
 
 ## Disabling Instrumentation
 
+Now that we know which instrumentation is being loaded we have a number of different approaches for trying to determine if a particular instrumentation is the source of issues.
+
 ### Class Transformer
+
+All instrumentation flows through the Java agent's class transformer. If you disable the class transformer then you disable all instrumentation, including any custom instrumentation that may have been added. This is the broadest approach and may be useful as a last resort just to rule out any class transformation conflicts, especially if there is a lot of custom instrumentation involved or other libraries that do bytecode transformation, but it can be difficult to isolate what the actual issue is.
+
+You can disable the class transformer in the following ways:
+
+Yaml
+```yaml
+common: &default_settings
+  class_transformer:
+    enabled: false
+```
+
+System Property
+```cl
+-Dnewrelic.config.class_transformer.enabled=false
+```
+
+Environment Variable
+```cl
+NEW_RELIC_CLASS_TRANSFORMER : false
+```
 
 ### Lite Mode
 

@@ -83,6 +83,26 @@ NEW_RELIC_CLASS_TRANSFORMER : false
 
 ### Lite Mode
 
+The Java agent also has a lite mode that can be enabled, which disables all of the agent's out of the box instrumentation by default but leaves the class transformer enabled. Enabling lite mode can be a quick way to remove the agent's instrumentation from troubleshooting scenarios, however there are a couple of caveats. The first caveat being that it doesn't affect custom instrumentation, which will remain enabled. The second caveat being that the agent's out of the box instrumentation can be explicitly enabled via agent config, meaning it can be loaded even with lite mode enabled. In general, lite mode can be a useful tool for eliminating the agent's out of the box instrumentation as long as you are aware of the caveats.
+
+You can enable lite mode in the following ways:
+
+Yaml
+```yaml
+common: &default_settings
+  lite_mode: true
+```
+
+System Property
+```console
+-Dnewrelic.config.lite_mode=true
+```
+
+Environment Variable
+```console
+NEW_RELIC_LITE_MODE : true
+```
+
 ### Config
 
 

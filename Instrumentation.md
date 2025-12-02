@@ -142,7 +142,7 @@ NEW_RELIC_CLASS_TRANSFORMER_COM_NEWRELIC_AGENT_INSTRUMENTATION_POINTCUTS_CONTAIN
 
 ## Instrumentation Exclusions
 
-Sometimes disabling an entire instrumentation modules/pointcuts is too broad of an option and what you really want is to just prevent certain problematic classes from being instrumented. The class transformer has an `excludes` option that allows you to specify classes or entire packages of classes that should not be instrumented (the agent also has a list of [default excludes](https://github.com/newrelic/newrelic-java-agent/blob/main/newrelic-agent/src/main/resources/META-INF/excludes)). Additionally, it has a `classloader_excludes` which prevents all classes loaded by the specified classloaders from being instrumented.
+Sometimes disabling entire instrumentation modules/pointcuts is too broad of an option and what you really want is to just prevent certain problematic classes from being instrumented. The class transformer has an `excludes` option that allows you to specify classes or entire packages of classes that should not be instrumented (the agent also has a list of [default excludes](https://github.com/newrelic/newrelic-java-agent/blob/main/newrelic-agent/src/main/resources/META-INF/excludes)). Additionally, it has a `classloader_excludes` which prevents all classes loaded by the specified classloaders from being instrumented.
 
 ```yaml
 common: &default_settings

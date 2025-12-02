@@ -70,12 +70,12 @@ common: &default_settings
 ```
 
 System Property
-```commandline
+```console
 -Dnewrelic.config.class_transformer.enabled=false
 ```
 
 Environment Variable
-```commandline
+```console
 NEW_RELIC_CLASS_TRANSFORMER : false
 ```
 

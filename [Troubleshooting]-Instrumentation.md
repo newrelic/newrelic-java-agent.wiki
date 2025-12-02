@@ -131,12 +131,14 @@ common: &default_settings
 System Property
 ```console
 -Dnewrelic.config.class_transformer.com.newrelic.instrumentation.tomcat-8.5.2.enabled=false
+
 -Dnewrelic.config.class_transformer.com.newrelic.agent.instrumentation.pointcuts.container.tomcat.PrepareResponsePointCut.enabled=false
 ```
 
 Environment Variable
 ```console
 NEW_RELIC_CLASS_TRANSFORMER_COM_NEWRELIC_INSTRUMENTATION_TOMCAT_8_5_2_ENABLED : false
+
 NEW_RELIC_CLASS_TRANSFORMER_COM_NEWRELIC_AGENT_INSTRUMENTATION_POINTCUTS_CONTAINER_TOMCAT_PREPARERESPONSEPOINTCUT_ENABLED : false
 ```
 
@@ -166,6 +168,7 @@ common: &default_settings
 System Property
 ```console
 -Dnewrelic.config.class_transformer.excludes=^java/security/.*,^net/sf/saxon.*,^java/net/SocketOutputStream
+
 -Dnewrelic.config.class_transformer.classloader_excludes=groovy.lang.GroovyClassLoader$InnerLoader,
       org.codehaus.groovy.runtime.callsite.CallSiteClassLoader
 ```
@@ -173,6 +176,7 @@ System Property
 Environment Variable
 ```console
 NEW_RELIC_CLASS_TRANSFORMER_EXCLUDES : ^java/security/.*,^net/sf/saxon.*,^java/net/SocketOutputStream
+
 NEW_RELIC_CLASS_TRANSFORMER_CLASSLOADER_EXCLUDES : groovy.lang.GroovyClassLoader$InnerLoader,
       org.codehaus.groovy.runtime.callsite.CallSiteClassLoader
 ```

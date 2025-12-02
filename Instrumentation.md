@@ -56,7 +56,7 @@ Note that you must set an `entity.guid` for the entity that you are troubleshoot
 
 ## Disabling Instrumentation
 
-Now that we know which instrumentation is being loaded we have a number of different approaches for trying to determine if a particular instrumentation is the source of issues.
+There are a number of different approaches for trying to determine if the Java agent's instrumentation is the source of issues.
 
 ### Class Transformer
 
@@ -103,6 +103,18 @@ Environment Variable
 NEW_RELIC_LITE_MODE : true
 ```
 
-### Config
+### Specific Instrumentation
+
+In many cases, we may have a hunch as to what instrumentation is contributing to issues and it would likely be beneficial to take a more targeted approach when disabling instrumentation. 
+Now that we know which instrumentation is being loaded
+
+Supportability/WeaveInstrumentation/Loaded/com.newrelic.instrumentation.java.process/1
+
+
+Supportability/WeaveInstrumentation/Loaded/com.newrelic.agent.instrumentation.pointcuts.container.tomcat.PrepareResponsePointCut
+
+
+    com.newrelic.instrumentation.tomcat-8.5.2:
+      enabled: false
 
 

@@ -140,4 +140,21 @@ NEW_RELIC_CLASS_TRANSFORMER_COM_NEWRELIC_INSTRUMENTATION_TOMCAT_8_5_2_ENABLED : 
 NEW_RELIC_CLASS_TRANSFORMER_COM_NEWRELIC_AGENT_INSTRUMENTATION_POINTCUTS_CONTAINER_TOMCAT_PREPARERESPONSEPOINTCUT_ENABLED : false
 ```
 
+## Instrumentation Exclusions
 
+Sometimes disabling an entire instrumentation modules/pointcuts is too broad of an option and what you really want is to just prevent certain problematic classes from being instrumented. The class transformer has an `excludes` option that allows you to specify classes or entire packages of classes that should not be instrumented (the agent also has a list of [default excludes](https://github.com/newrelic/newrelic-java-agent/blob/main/newrelic-agent/src/main/resources/META-INF/excludes)). Additionally, it has a `classloader_excludes` which prevents all classes loaded by the specified classloaders from being instrumented.
+
+```yaml
+  class_transformer:
+    # Classes/packages in this list will not be instrumented.
+    excludes: ^java/security/.*,^net/sf/saxon.*,^java/net/SocketOutputStream
+
+    # Classes loaded by classloaders in this list will not be instrumented.
+    classloader_excludes:
+      groovy.lang.GroovyClassLoader$InnerLoader,
+      org.codehaus.groovy.runtime.callsite.CallSiteClassLoader,
+      com.collaxa.cube.engine.deployment.BPELClassLoader,
+      org.springframework.data.convert.ClassGeneratingEntityInstantiator$ObjectInstantiatorClassGenerator,
+      org.mvel2.optimizers.impl.asm.ASMAccessorOptimizer$ContextClassLoader,
+      gw.internal.gosu.compiler.SingleServingGosuClassLoader,
+```

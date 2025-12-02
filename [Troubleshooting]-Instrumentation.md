@@ -114,7 +114,7 @@ Supportability/WeaveInstrumentation/Loaded/com.newrelic.instrumentation.tomcat-8
 Supportability/WeaveInstrumentation/Loaded/com.newrelic.agent.instrumentation.pointcuts.container.tomcat.PrepareResponsePointCut
 ```
 
-Now, let's imagine that we're troubleshooting an issue related to the Tomcat server. A logical place to start it to disable any agent instrumentation that is related to Tomcat, in this case that would be the `com.newrelic.instrumentation.tomcat-8.5.2` weaver module and the `com.newrelic.agent.instrumentation.pointcuts.container.tomcat.PrepareResponsePointCut` pointcut.
+Now, let's imagine that we're troubleshooting an issue related to the Tomcat server. A logical place to start is with disabling any agent instrumentation that is related to Tomcat, in this case that would be the `com.newrelic.instrumentation.tomcat-8.5.2` weaver module and the `com.newrelic.agent.instrumentation.pointcuts.container.tomcat.PrepareResponsePointCut` pointcut.
 
 You can disable specific instrumentation in the following ways:
 

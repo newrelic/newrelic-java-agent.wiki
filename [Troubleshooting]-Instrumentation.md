@@ -50,7 +50,7 @@ There is a compatibility doc named [`COMPATIBILITY.md`](https://github.com/newre
 
 *Note: this document was added after agent v8.25.0. It is available for tagged versions of the agent > v8.25.0.* 
  
-<img width="1172" height="517" alt="compatibility-tags" src="https://github.com/user-attachments/assets/9677027d-3707-4301-b4c9-3e0ebba25d69" />
+<img width="902" height="514" alt="compatibility-tags" src="https://github.com/user-attachments/assets/7d6b68eb-4c2c-4309-928f-1e40c12c0e9e" />
 
 ## Loaded Instrumentation
 

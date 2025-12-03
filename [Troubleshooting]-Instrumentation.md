@@ -42,6 +42,16 @@ verifyInstrumentation {
 }
 ```
 
+## Compatibility Summary
+
+There is a compatibility doc named [`COMPATIBILITY.md`](https://github.com/newrelic/newrelic-java-agent/blob/main/COMPATIBILITY.md) in the root directory of this project. The doc summarizes the supported ranges of our instrumentation modules, exactly as you'd find them following the instructions in the section above, as well as supported versions of Java. 
+
+`COMPATIBILITY.md` is up-to-date with whatever is on the `main` branch of the Java Agent, **including unreleased features and removals**. To examine the doc for a particular version of the agent, open [`COMPATIBILITY.md`](https://github.com/newrelic/newrelic-java-agent/blob/main/COMPATIBILITY.md), and then select the relevant version of the agent from the **Tags** drop-down. 
+
+*Note: this document was added after agent v8.25.0. It is available for tagged versions of the agent > v8.25.0.* 
+ 
+<img width="1172" height="517" alt="compatibility-tags" src="https://github.com/user-attachments/assets/9677027d-3707-4301-b4c9-3e0ebba25d69" />
+
 ## Loaded Instrumentation
 
 One of the first steps in troubleshooting Java agent issues should be assessing which instrumentation is actually being loaded for a given application. Running the following NRQL query will return a list of Supportability metrics showing all `WeaveInstrumentation` and `PointCutInstrumentation` that was loaded (see screenshot below).

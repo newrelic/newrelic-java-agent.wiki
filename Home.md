@@ -1,6 +1,10 @@
+# About
+
 Wiki page for the New Relic Java agent. Here you can find useful guides on how the agent works and how you can work with the agent. 
 
-Table of Contents
+---
+
+## Table of Contents
 
 * Java Agent Fundamentals
   * [Java Agent Architecture](https://github.com/newrelic/newrelic-java-agent/wiki/Java-Agent-Architecture)
@@ -12,8 +16,9 @@ Table of Contents
   * [Instrumentation](https://github.com/newrelic/newrelic-java-agent/wiki/%5BTroubleshooting%5D-Instrumentation)
 * [Ingest Metrics by Version](https://github.com/newrelic/newrelic-java-agent/wiki/Ingest-Metrics)
 
+---
 
-Related Projects
+## Related Projects
 * [newrelic-java-examples](https://github.com/newrelic/newrelic-java-examples) - various projects that demo Java agent functionality
 * [java-agent-api](https://github.com/newrelic/java-agent-api) - this is where the Java Agent API Javadocs live
 * [java-agent-integration-tests](https://github.com/newrelic/java-agent-integration-tests) -  private repository containing agent integration tests

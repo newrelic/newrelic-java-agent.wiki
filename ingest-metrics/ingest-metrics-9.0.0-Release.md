@@ -1,6 +1,6 @@
 # Ingest Metrics Summary - 9.0.0-Release
 
-## **Total Bytes Sent:** 60567720
+## **Total Bytes Sent:** 62875826
 
 ---
 
@@ -403,6 +403,14 @@ framework-netty-netty/test_netty_http2_web_transaction_config_true/Java8/BytesSe
 framework-netty-netty/test_netty_http2_web_transaction_config_true/Java11/BytesSent/31648
 framework-netty-netty/test_netty_http2_web_transaction_config_true/Java17/BytesSent/31319
 framework-netty-netty/test_netty_http2_web_transaction_config_true/Java21/BytesSent/31770
+framework-play-play2/test_play_27/Java8/BytesSent/250844
+framework-play-play2/test_play_27/Java8/BytesSent/264718
+framework-play-play2/test_play_27/Java8/BytesSent/320452
+framework-play-play2/test_play_27/Java8/BytesSent/264159
+framework-play-play2/test_play_2816/Java8/BytesSent/344007
+framework-play-play2/test_play_2816/Java8/BytesSent/256089
+framework-play-play2/test_play_2816/Java11/BytesSent/349542
+framework-play-play2/test_play_2816/Java11/BytesSent/258295
 framework-quartz-quartz-9.4/test_quartz_2_1_6/Java8/BytesSent/11873
 framework-quartz-quartz-9.4/test_quartz_2_1_6/Java11/BytesSent/11883
 framework-quartz-quartz-9.4/test_quartz_2_1_6/Java17/BytesSent/11890

@@ -10,3 +10,5 @@
 - [AIT Performance MetricTestRun](https://github.com/newrelic/newrelic-java-agent/wiki/ait-performance-MetricTestRun)
 
 - [AIT Performance MetricTestRun5](https://github.com/newrelic/newrelic-java-agent/wiki/ait-performance-MetricTestRun5)
+
+- [AIT Performance MetricTest6](https://github.com/newrelic/newrelic-java-agent/wiki/ait-performance-MetricTest6)

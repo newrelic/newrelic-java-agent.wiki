@@ -14,3 +14,5 @@
 - [AIT Performance MetricTest6](https://github.com/newrelic/newrelic-java-agent/wiki/ait-performance-MetricTest6)
 
 - [AIT Performance MetricTestAllTests](https://github.com/newrelic/newrelic-java-agent/wiki/ait-performance-MetricTestAllTests)
+
+- [AIT Performance SingleMetricTestRun](https://github.com/newrelic/newrelic-java-agent/wiki/ait-performance-SingleMetricTestRun)

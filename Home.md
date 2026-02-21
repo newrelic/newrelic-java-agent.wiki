@@ -15,7 +15,7 @@ Wiki page for the New Relic Java agent. Here you can find useful guides on how t
 * Troubleshooting
   * [Instrumentation](https://github.com/newrelic/newrelic-java-agent/wiki/%5BTroubleshooting%5D-Instrumentation)
 * [Ingest Metrics by Version](https://github.com/newrelic/newrelic-java-agent/wiki/Ingest-Metrics)
-* [AIT Performance Metrics by Version](https://github.com/newrelic/newrelic-java-agent/wiki/AIT-Performance)
+* [Performance Metrics by Version](https://github.com/newrelic/newrelic-java-agent/wiki/Performance-Metrics)
 
 ---
 

@@ -1,6 +1,6 @@
 # Ingest Metrics Summary - 9.2.0-Release
 
-## **Total Bytes Sent:** 76658700
+## **Total Bytes Sent:** 76731682
 
 ---
 
@@ -648,6 +648,12 @@ security-hsm_custom_params-9.4/test_custom_params2/Java17/BytesSent/10652
 security-hsm_custom_params-9.4/test_custom_params2/Java21/BytesSent/10661
 security-hsm_custom_params-9.4/test_custom_params2/Java25/BytesSent/10658
 security-hsm_custom_params-9.4/test_custom_params2/Java26/BytesSent/10661
+security-hsm_msg_params-9.4/test_secure/Java8/BytesSent/12152
+security-hsm_msg_params-9.4/test_secure/Java11/BytesSent/12166
+security-hsm_msg_params-9.4/test_secure/Java17/BytesSent/12157
+security-hsm_msg_params-9.4/test_secure/Java21/BytesSent/12169
+security-hsm_msg_params-9.4/test_secure/Java25/BytesSent/12171
+security-hsm_msg_params-9.4/test_secure/Java26/BytesSent/12167
 security-hsm_record_sql-9.4/test_record_sql_hsm/Java8/BytesSent/76734
 security-hsm_record_sql-9.4/test_record_sql_hsm/Java11/BytesSent/10852
 security-hsm_record_sql-9.4/test_record_sql_hsm/Java17/BytesSent/10852

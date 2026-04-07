@@ -5,3 +5,5 @@
 - [Ingest Metrics 9.0.0-Release](https://github.com/newrelic/newrelic-java-agent/wiki/ingest-metrics-9.0.0-Release)
 
 - [Ingest Metrics 9.1.0 SNAPSHOT](https://github.com/newrelic/newrelic-java-agent/wiki/ingest-metrics-9.1.0-SNAPSHOT)
+
+- [Ingest Metrics 9.2.0-Release](https://github.com/newrelic/newrelic-java-agent/wiki/ingest-metrics-9.2.0-Release)

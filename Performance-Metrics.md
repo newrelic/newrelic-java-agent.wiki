@@ -1,1 +1,3 @@
 - [Performance test-04092026-2](https://github.com/newrelic/newrelic-java-agent/wiki/performance-metrics-test-04092026-2)
+
+- [Performance Metrics test-04092026-allTests](https://github.com/newrelic/newrelic-java-agent/wiki/performance-metrics-test-04092026-allTests)

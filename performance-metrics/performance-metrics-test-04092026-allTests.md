@@ -1,6 +1,6 @@
 # Performance Metrics - test-04092026-allTests
 
-Generated: Thu Apr  9 23:58:47 UTC 2026
+Generated: Fri Apr 10 00:42:55 UTC 2026
 
 <details>
 <summary><strong>📁 basic_features</strong></summary>
@@ -2170,6 +2170,29 @@ Generated: Thu Apr  9 23:58:47 UTC 2026
 | 17 | 9.4 | 19.68 | 2.03 | 1 | 1 | 0 | - |
 | 21 | 9.4 | 18.55 | 2.03 | 1 | 1 | 0 | - |
 | 25 | 9.4 | 18.69 | 2.03 | 1 | 1 | 0 | - |
+
+</details>
+</blockquote>
+
+
+</details>
+</blockquote>
+
+<blockquote>
+<details>
+<summary><strong>📄 hsm_msg_params</strong></summary>
+
+<blockquote>
+<details>
+<summary><strong>📋 test_secure</strong></summary>
+
+| Java | Framework | CPU Time (s) | Response Time (s) | Response Count | Throughput | Errors | Heap Max (%) |
+|------|-----------|--------------|-------------------|----------------|------------|--------|--------------|
+| 8 | 9.4 | 28.08 | 0.50 | 1 | 1 | 0 | - |
+| 11 | 9.4 | 21.92 | 0.47 | 1 | 1 | 0 | - |
+| 17 | 9.4 | 20.66 | 0.45 | 1 | 1 | 0 | - |
+| 21 | 9.4 | 21.18 | 0.47 | 1 | 1 | 0 | - |
+| 25 | 9.4 | 19.73 | 0.47 | 1 | 1 | 0 | - |
 
 </details>
 </blockquote>

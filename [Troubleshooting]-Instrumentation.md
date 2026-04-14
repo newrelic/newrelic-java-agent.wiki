@@ -218,6 +218,6 @@ test {
 ```
 
 > [!WARNING]
-> One gotcha to be aware of when locally running instrumentation tests that require a newer Java version (as shown in the example above) is that you must run the test with the appropriate gradle test property (e.g. `-Ptest17`). In the above example, if the `-Ptest17` property isn't added then the agent will use Java 8 by default, which will prevent the instrumentation under test from actually loading. The tests will still run and you can debug into the application code but the instrumentation will not actually apply and thus the `Instrospector` will not see any of the data expected from the instrumentation.
+> One gotcha to be aware of when locally running instrumentation tests that require a newer Java version (as shown in the example above) is that you must run the test with the appropriate gradle test property (e.g. `-Ptest17`). In the above example, if the `-Ptest17` property isn't added then the agent will use Java 8 by default, which will prevent the instrumentation under test from actually loading. The tests will still run and you can debug into the test application code but the instrumentation will not actually apply and thus the `Instrospector` will not see any of the data expected from the instrumentation.
 > 
 > <img width="1000" height="311" alt="gradle-prop" src="https://github.com/user-attachments/assets/d006798f-6723-4cea-a35d-ad16bb163b4c" />

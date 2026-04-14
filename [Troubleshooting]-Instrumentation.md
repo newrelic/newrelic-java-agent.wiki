@@ -190,3 +190,34 @@ NEW_RELIC_CLASS_TRANSFORMER_EXCLUDES : ^java/security/.*,^net/sf/saxon.*,^java/n
 NEW_RELIC_CLASS_TRANSFORMER_CLASSLOADER_EXCLUDES : groovy.lang.GroovyClassLoader$InnerLoader,
       org.codehaus.groovy.runtime.callsite.CallSiteClassLoader
 ```
+
+## Instrumentation Tests
+
+Instrumentation tests can be used to verify the functionality of weaved code. When writing instrumentation tests, the [Instrospector](https://github.com/newrelic/newrelic-java-agent/blob/bae9e039aa5734994cd18ab061e0cd8cbdec865b/instrumentation-test/src/main/java/com/newrelic/agent/introspec/Introspector.java#L15-L19) is used to collects the transaction data seen by the agent and allows for making assertions against the instrumented code.
+
+Instrumentation tests are configurable via the following test class annotations:
+* [@RunWith(InstrumentationTestRunner.class)](https://github.com/newrelic/newrelic-java-agent/blob/bae9e039aa5734994cd18ab061e0cd8cbdec865b/instrumentation-test/src/main/java/com/newrelic/agent/introspec/InstrumentationTestRunner.java#L19) - Initializes the `Instrospector`.
+* [@Category({ Java8IncompatibleTest.class, Java11IncompatibleTest.class })](https://github.com/newrelic/newrelic-java-agent/tree/main/test-annotations/src/main/java/com/newrelic/test/marker) - Used to mark tests as incompatible with specific Java versions.
+* [@InstrumentationTestConfig(includePrefixes = { "org.springframework.ai.chat.client" }, configName = "llm_enabled.yml")](https://github.com/newrelic/newrelic-java-agent/blob/bae9e039aa5734994cd18ab061e0cd8cbdec865b/instrumentation-test/src/main/java/com/newrelic/agent/introspec/InstrumentationTestConfig.java#L23) - The `includePrefixes` option defines packages that contain weaved classes, sometimes it is also necessary to include packages that contain instrumentation utility classes. The `configName` option defines a custom yaml config file that should be used by the test.
+
+When writing an instrumentation module that isn't compatible with older Java versions, the `build.gradle` should explicitly define the Java requirements via [Gradle Toolchains](https://docs.gradle.org/current/userguide/toolchains.html). Additionally, a test configuration should be defined to prevent the tests from running on older incompatible Java versions.
+
+```groovy
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(17))
+    }
+}
+
+test {
+    // These instrumentation tests only run on Java 17+ regardless of the -PtestN gradle property that is set.
+    onlyIf {
+        !project.hasProperty('test8') && !project.hasProperty('test11')
+    }
+}
+```
+
+> [!WARNING]
+> One gotcha to be aware of when locally running instrumentation tests that require a newer Java version (as shown in the example above) is that you must run the test with the appropriate gradle test property (e.g. `-Ptest17`). In the above example, if the `-Ptest17` property isn't added then the agent will use Java 8 by default, which will prevent the instrumentation under test from actually loading. The tests will still run and you can debug into the application code but the instrumentation will not actually apply and thus the `Instrospector` will not see any of the data expected from the instrumentation.
+> 
+> <img width="1000" height="311" alt="gradle-prop" src="https://github.com/user-attachments/assets/d006798f-6723-4cea-a35d-ad16bb163b4c" />

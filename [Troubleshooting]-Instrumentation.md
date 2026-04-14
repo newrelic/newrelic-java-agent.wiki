@@ -193,7 +193,7 @@ NEW_RELIC_CLASS_TRANSFORMER_CLASSLOADER_EXCLUDES : groovy.lang.GroovyClassLoader
 
 ## Instrumentation Tests
 
-Instrumentation tests can be used to verify the functionality of weaved code. When writing instrumentation tests, the [Instrospector](https://github.com/newrelic/newrelic-java-agent/blob/bae9e039aa5734994cd18ab061e0cd8cbdec865b/instrumentation-test/src/main/java/com/newrelic/agent/introspec/Introspector.java#L15-L19) is used to collects the transaction data seen by the agent and allows for making assertions against the instrumented code.
+Instrumentation tests can be used to verify the functionality of weaved code. When writing instrumentation tests, the [Instrospector](https://github.com/newrelic/newrelic-java-agent/blob/bae9e039aa5734994cd18ab061e0cd8cbdec865b/instrumentation-test/src/main/java/com/newrelic/agent/introspec/Introspector.java#L15-L19) collects the transaction data seen by the agent and allows for making assertions against the instrumented code.
 
 Instrumentation tests are configurable via the following test class annotations:
 * [@RunWith(InstrumentationTestRunner.class)](https://github.com/newrelic/newrelic-java-agent/blob/bae9e039aa5734994cd18ab061e0cd8cbdec865b/instrumentation-test/src/main/java/com/newrelic/agent/introspec/InstrumentationTestRunner.java#L19) - Initializes the `Instrospector`.

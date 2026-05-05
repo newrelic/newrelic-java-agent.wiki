@@ -1,6 +1,6 @@
 # Performance Metrics - AbsurdValuesFix
 
-Generated: Tue May  5 19:06:54 UTC 2026
+Generated: Tue May  5 19:35:00 UTC 2026
 
 <details>
 <summary><strong> basic_features</strong></summary>
@@ -1268,6 +1268,38 @@ Generated: Tue May  5 19:06:54 UTC 2026
 | Java | Framework | CPU Time (s) | Response Time (s) | Response Count | Throughput | Errors | Heap Max (%) |
 |------|-----------|--------------|-------------------|----------------|------------|--------|--------------|
 | 8 | N/A | 45.01 | 0.76 | 2 | 2 | 0 | 17.1% |
+
+</details>
+</blockquote>
+
+
+</details>
+</blockquote>
+
+<blockquote>
+<details>
+<summary><strong> http4s</strong></summary>
+
+<blockquote>
+<details>
+<summary><strong> test_http4s_blaze_client</strong></summary>
+
+| Java | Framework | CPU Time (s) | Response Time (s) | Response Count | Throughput | Errors | Heap Max (%) |
+|------|-----------|--------------|-------------------|----------------|------------|--------|--------------|
+| 8 | N/A | 53.66 | 0.99 | 2 | 2 | 0 | 13.5% |
+| 8 | N/A | 54.46 | 0.17 | 2 | 2 | 0 | 28.2% |
+| 8 | N/A | 59.72 | 0.40 | 2 | 2 | 0 | 32.4% |
+
+</details>
+</blockquote>
+
+<blockquote>
+<details>
+<summary><strong> test_http4s_ember_client</strong></summary>
+
+| Java | Framework | CPU Time (s) | Response Time (s) | Response Count | Throughput | Errors | Heap Max (%) |
+|------|-----------|--------------|-------------------|----------------|------------|--------|--------------|
+| 8 | N/A | 55.22 | 0.78 | 2 | 2 | 0 | 21.6% |
 
 </details>
 </blockquote>
@@ -2646,6 +2678,30 @@ Generated: Tue May  5 19:06:54 UTC 2026
 | 21 | 9.4 | 19.37 | 2.03 | 1 | 1 | 0 | - |
 | 25 | 9.4 | 19.54 | 2.03 | 1 | 1 | 0 | - |
 | 26 | 9.4 | 19.15 | 2.03 | 1 | 1 | 0 | - |
+
+</details>
+</blockquote>
+
+
+</details>
+</blockquote>
+
+<blockquote>
+<details>
+<summary><strong> hsm_msg_params</strong></summary>
+
+<blockquote>
+<details>
+<summary><strong> test_secure</strong></summary>
+
+| Java | Framework | CPU Time (s) | Response Time (s) | Response Count | Throughput | Errors | Heap Max (%) |
+|------|-----------|--------------|-------------------|----------------|------------|--------|--------------|
+| 8 | 9.4 | 30.18 | 0.55 | 1 | 1 | 0 | - |
+| 11 | 9.4 | 20.97 | 0.47 | 1 | 1 | 0 | - |
+| 17 | 9.4 | 20.73 | 0.51 | 1 | 1 | 0 | - |
+| 21 | 9.4 | 20.41 | 0.47 | 1 | 1 | 0 | - |
+| 25 | 9.4 | 17.24 | 0.49 | 1 | 1 | 0 | - |
+| 26 | 9.4 | 19.70 | 0.46 | 1 | 1 | 0 | - |
 
 </details>
 </blockquote>

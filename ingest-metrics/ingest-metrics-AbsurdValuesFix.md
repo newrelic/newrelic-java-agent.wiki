@@ -1,6 +1,6 @@
 # Ingest Metrics Summary - AbsurdValuesFix
 
-## **Total Bytes Sent:** 76042033
+## **Total Bytes Sent:** 76516521
 
 ---
 
@@ -394,6 +394,10 @@ basic_features-uri_names-9.4/test_uri_based_names/Java25/BytesSent/81324
 basic_features-uri_names-9.4/test_uri_based_names/Java26/BytesSent/81518
 client-grpc_client/test_grpc_server_stream/Java8/BytesSent/59329
 client-grpc_client/test_grpc_unary/Java8/BytesSent/59294
+client-http4s/test_http4s_blaze_client/Java8/BytesSent/101155
+client-http4s/test_http4s_blaze_client/Java8/BytesSent/99065
+client-http4s/test_http4s_blaze_client/Java8/BytesSent/100944
+client-http4s/test_http4s_ember_client/Java8/BytesSent/100345
 client-play_ws_2_6/test_play_ws_2_6/Java8/BytesSent/59677
 client-sttp_2/test_sttp_2/Java8/BytesSent/9271
 client-sttp_2/test_sttp_2/Java11/BytesSent/9286
@@ -644,6 +648,12 @@ security-hsm_custom_params-9.4/test_custom_params2/Java17/BytesSent/10650
 security-hsm_custom_params-9.4/test_custom_params2/Java21/BytesSent/10665
 security-hsm_custom_params-9.4/test_custom_params2/Java25/BytesSent/10664
 security-hsm_custom_params-9.4/test_custom_params2/Java26/BytesSent/10671
+security-hsm_msg_params-9.4/test_secure/Java8/BytesSent/12150
+security-hsm_msg_params-9.4/test_secure/Java11/BytesSent/12159
+security-hsm_msg_params-9.4/test_secure/Java17/BytesSent/12162
+security-hsm_msg_params-9.4/test_secure/Java21/BytesSent/12165
+security-hsm_msg_params-9.4/test_secure/Java25/BytesSent/12166
+security-hsm_msg_params-9.4/test_secure/Java26/BytesSent/12177
 security-hsm_record_sql-9.4/test_record_sql_hsm/Java8/BytesSent/75705
 security-hsm_record_sql-9.4/test_record_sql_hsm/Java11/BytesSent/10857
 security-hsm_record_sql-9.4/test_record_sql_hsm/Java17/BytesSent/10860

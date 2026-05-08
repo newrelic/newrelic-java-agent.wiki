@@ -221,3 +221,37 @@ test {
 > One gotcha to be aware of when locally running instrumentation tests that require a newer Java version is that you must run the test with the appropriate gradle test property (e.g. `-Ptest17`). In the above example, if the `-Ptest17` property isn't added then the agent will use Java 8 by default, which will prevent the instrumentation under test from actually loading. The tests will still run and you can debug into the test application code but the instrumentation will not actually apply and thus the `Introspector` will not see any of the data expected from the instrumentation.
 > 
 > <img width="1000" height="311" alt="gradle-prop" src="https://github.com/user-attachments/assets/d006798f-6723-4cea-a35d-ad16bb163b4c" />
+
+## Running the Verifier For a Module
+
+To run the verifier against a module, run the following gradle task from the root directory:
+
+`newrelic-java-agent % ./gradlew :instrumentation:your-module-name:verifyInstrumentation`
+
+This will write verifier results to the `your-module-name/build/verifier` directory in files named `passes.txt` and `failures.txt`. These files contain:
+- `passes.txt`: these library versions should have weaved and did, or should not have weaved and didn't
+- `failures.txt`: these library versions should have weaved and didn't, or should not have weaved and did
+
+
+> [!WARNING]
+> If you are running the verifier and your module uses a toolchain to set the Java version, you must switch to that version of Java (or higher) before running the verifier task.
+>
+> For example, if your project uses a J17 toolchain: 
+>
+> ```
+> java {
+>   toolchain {
+>      languageVersion.set(JavaLanguageVersion.of(17))
+>     }
+>  }
+>  ```
+> Then check out J17 (or higher) before running `verifyInstrumentation`:
+>
+> ```
+> % sdk use java 17.0.1-tem
+> % ./gradlew :instrumentation:my-module:verifyInstrumentation
+> ```
+>
+> This is required because the toolchain in the `java` task instructs gradle to *compile* your module with Java 17, but it does **not** tell gradle to run the `verifyInstrumentation` task with Java 17. Gradle will still run `verifyInstrumentation` with whatever version of Java is running locally in your shell. If your shell version is <17, this will throw `INCOMPATIBLE_BYTECODE_VERSION` errors from the weaver when you verify (because your local JVM version is less than the classfile versions in your instrumentation and library bytecode). 
+
+

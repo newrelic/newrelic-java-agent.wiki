@@ -1,6 +1,6 @@
 # Ingest Metrics Summary - Release9.4.0
 
-## **Total Bytes Sent:** 68309404
+## **Total Bytes Sent:** 68443346
 
 ---
 
@@ -412,6 +412,18 @@ client-sttp_3/test_sttp_3/Java21/BytesSent/9300
 client-sttp_3/test_sttp_3/Java25/BytesSent/9294
 client-sttp_3/test_sttp_3/Java26/BytesSent/9282
 datastore-cassandra/test_cassandra_4/Java8/BytesSent/7968
+datastore-jcache-9.4/test_jcache_datastore/Java8/BytesSent/11685
+datastore-jcache-9.4/test_jcache_datastore/Java11/BytesSent/11700
+datastore-jcache-9.4/test_jcache_datastore/Java17/BytesSent/11698
+datastore-jcache-9.4/test_jcache_datastore/Java21/BytesSent/11707
+datastore-jcache-9.4/test_jcache_datastore/Java25/BytesSent/11702
+datastore-jcache-9.4/test_jcache_datastore/Java26/BytesSent/11687
+datastore-jcache-9.4/test_jcache_no_override/Java8/BytesSent/10613
+datastore-jcache-9.4/test_jcache_no_override/Java11/BytesSent/10630
+datastore-jcache-9.4/test_jcache_no_override/Java17/BytesSent/10630
+datastore-jcache-9.4/test_jcache_no_override/Java21/BytesSent/10638
+datastore-jcache-9.4/test_jcache_no_override/Java25/BytesSent/10630
+datastore-jcache-9.4/test_jcache_no_override/Java26/BytesSent/10622
 datastore-redis-9.4/test_redis/Java8/BytesSent/79938
 datastore-redis-9.4/test_redis/Java11/BytesSent/79946
 datastore-redis-9.4/test_redis/Java17/BytesSent/79889

@@ -1,6 +1,6 @@
 # Performance Metrics - Release9.4.0
 
-Generated: Thu Jul 23 17:09:37 UTC 2026
+Generated: Thu Jul 23 18:43:18 UTC 2026
 
 <details>
 <summary><strong> basic_features</strong></summary>
@@ -1392,6 +1392,46 @@ Generated: Thu Jul 23 17:09:37 UTC 2026
 | Java | Framework | CPU Time (s) | Response Time (s) | Response Count | Throughput | Errors | Heap Max (%) |
 |------|-----------|--------------|-------------------|----------------|------------|--------|--------------|
 | 8 | N/A | 56.17 | 14.69 | 2 | 2 | 1 | - |
+
+</details>
+</blockquote>
+
+
+</details>
+</blockquote>
+
+<blockquote>
+<details>
+<summary><strong> jcache</strong></summary>
+
+<blockquote>
+<details>
+<summary><strong> test_jcache_datastore</strong></summary>
+
+| Java | Framework | CPU Time (s) | Response Time (s) | Response Count | Throughput | Errors | Heap Max (%) |
+|------|-----------|--------------|-------------------|----------------|------------|--------|--------------|
+| 8 | 9.4 | 32.41 | 0.32 | 1 | 1 | 0 | - |
+| 11 | 9.4 | 23.33 | 0.29 | 1 | 1 | 0 | - |
+| 17 | 9.4 | 23.61 | 0.33 | 1 | 1 | 0 | - |
+| 21 | 9.4 | 23.05 | 0.36 | 1 | 1 | 0 | - |
+| 25 | 9.4 | 21.20 | 0.28 | 1 | 1 | 0 | - |
+| 26 | 9.4 | 19.96 | 0.24 | 1 | 1 | 0 | - |
+
+</details>
+</blockquote>
+
+<blockquote>
+<details>
+<summary><strong> test_jcache_no_override</strong></summary>
+
+| Java | Framework | CPU Time (s) | Response Time (s) | Response Count | Throughput | Errors | Heap Max (%) |
+|------|-----------|--------------|-------------------|----------------|------------|--------|--------------|
+| 8 | 9.4 | 33.29 | 0.30 | 1 | 1 | 0 | - |
+| 11 | 9.4 | 22.10 | 0.30 | 1 | 1 | 0 | - |
+| 17 | 9.4 | 20.90 | 0.29 | 1 | 1 | 0 | - |
+| 21 | 9.4 | 22.66 | 0.36 | 1 | 1 | 0 | - |
+| 25 | 9.4 | 20.87 | 0.27 | 1 | 1 | 0 | - |
+| 26 | 9.4 | 20.62 | 0.27 | 1 | 1 | 0 | - |
 
 </details>
 </blockquote>

@@ -1,6 +1,6 @@
 # Performance Metrics - Release9.4.0
 
-Generated: Tue Jul 28 12:15:34 UTC 2026
+Generated: Tue Jul 28 13:50:33 UTC 2026
 
 <details>
 <summary><strong> basic_features</strong></summary>
@@ -2802,6 +2802,30 @@ Generated: Tue Jul 28 12:15:34 UTC 2026
 | 21 | 9.4 | 20.38 | 2.03 | 1 | 1 | 0 | - |
 | 25 | 9.4 | 19.82 | 2.03 | 1 | 1 | 0 | - |
 | 26 | 9.4 | 19.68 | 2.04 | 1 | 1 | 0 | - |
+
+</details>
+</blockquote>
+
+
+</details>
+</blockquote>
+
+<blockquote>
+<details>
+<summary><strong> hsm_msg_params</strong></summary>
+
+<blockquote>
+<details>
+<summary><strong> test_secure</strong></summary>
+
+| Java | Framework | CPU Time (s) | Response Time (s) | Response Count | Throughput | Errors | Heap Max (%) |
+|------|-----------|--------------|-------------------|----------------|------------|--------|--------------|
+| 8 | 9.4 | 34.19 | 0.64 | 1 | 1 | 0 | - |
+| 11 | 9.4 | 20.16 | 0.51 | 1 | 1 | 0 | - |
+| 17 | 9.4 | 22.11 | 0.58 | 1 | 1 | 0 | - |
+| 21 | 9.4 | 21.78 | 0.52 | 1 | 1 | 0 | - |
+| 25 | 9.4 | 20.56 | 0.45 | 1 | 1 | 0 | - |
+| 26 | 9.4 | 21.04 | 0.48 | 1 | 1 | 0 | - |
 
 </details>
 </blockquote>

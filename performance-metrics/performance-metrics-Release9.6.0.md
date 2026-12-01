@@ -1,6 +1,6 @@
 # Performance Metrics - Release9.6.0
 
-Generated: Tue Dec  1 18:50:26 UTC 2026
+Generated: Tue Dec  1 20:30:56 UTC 2026
 
 <details>
 <summary><strong> basic_features</strong></summary>
@@ -1223,6 +1223,38 @@ Generated: Tue Dec  1 18:50:26 UTC 2026
 | Java | Framework | CPU Time (s) | Response Time (s) | Response Count | Throughput | Errors | Heap Max (%) |
 |------|-----------|--------------|-------------------|----------------|------------|--------|--------------|
 | 8 | N/A | 50.26 | 0.92 | 2 | 2 | 0 | 22.6% |
+
+</details>
+</blockquote>
+
+
+</details>
+</blockquote>
+
+<blockquote>
+<details>
+<summary><strong> http4s</strong></summary>
+
+<blockquote>
+<details>
+<summary><strong> test_http4s_blaze_client</strong></summary>
+
+| Java | Framework | CPU Time (s) | Response Time (s) | Response Count | Throughput | Errors | Heap Max (%) |
+|------|-----------|--------------|-------------------|----------------|------------|--------|--------------|
+| 8 | N/A | 57.47 | 0.24 | 2 | 2 | 0 | 29.6% |
+| 8 | N/A | 58.70 | 0.18 | 2 | 2 | 0 | 35.0% |
+| 8 | N/A | 60.71 | 0.37 | 2 | 2 | 0 | 18.8% |
+
+</details>
+</blockquote>
+
+<blockquote>
+<details>
+<summary><strong> test_http4s_ember_client</strong></summary>
+
+| Java | Framework | CPU Time (s) | Response Time (s) | Response Count | Throughput | Errors | Heap Max (%) |
+|------|-----------|--------------|-------------------|----------------|------------|--------|--------------|
+| 8 | N/A | 59.15 | 0.29 | 2 | 2 | 0 | 31.1% |
 
 </details>
 </blockquote>

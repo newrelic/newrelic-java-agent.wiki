@@ -1,6 +1,6 @@
 # Ingest Metrics Summary - Release9.6.0
 
-## **Total Bytes Sent:** 69644607
+## **Total Bytes Sent:** 70056322
 
 ---
 
@@ -375,6 +375,10 @@ client-grpc_client/test_grpc_netty_unary/Java17/BytesSent/15422
 client-grpc_client/test_grpc_netty_unary/Java21/BytesSent/15437
 client-grpc_client/test_grpc_server_stream/Java8/BytesSent/62860
 client-grpc_client/test_grpc_unary/Java8/BytesSent/62823
+client-http4s/test_http4s_blaze_client/Java8/BytesSent/104371
+client-http4s/test_http4s_blaze_client/Java8/BytesSent/101938
+client-http4s/test_http4s_blaze_client/Java8/BytesSent/103161
+client-http4s/test_http4s_ember_client/Java8/BytesSent/102245
 client-play_ws_2_6/test_play_ws_2_6/Java8/BytesSent/63215
 client-sttp_2/test_sttp_2/Java8/BytesSent/13724
 client-sttp_2/test_sttp_2/Java11/BytesSent/15067
